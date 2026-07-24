@@ -86,9 +86,9 @@ pub fn simplify_coords_brute(
 
     for ninter in 1..=(count - 2) {
         debug!("{ninter}/{}", count - 2);
-        for end in ninter..n {
+        for end in ninter+1..n {
             let mut best = f64::INFINITY;
-            for mid in 0..end {
+            for mid in ninter..end {
                 let mut cost = costs[ninter - 1][mid] + pairback[end][mid];
                 cost = f64::from_bits((cost.to_bits() & (!mask)) | mid as u64);
                 best = f64::min(cost, best);
